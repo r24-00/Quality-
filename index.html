@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Quality Salon</title>
     <style>
         /* نظام الألوان: درجات البيج الدافئ والبني الشوكولا الراقي */
@@ -24,9 +24,10 @@
             background-color: var(--bg-color);
             color: var(--text-dark);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden; /* يمنع ظهور شريط التمرير العرضي المزعج في الجوال */
         }
 
-        /* شاشة تسجيل الدخول الإجبارية */
+        /* شاشة تسجيل الدخول الإجبارية متجاوبة */
         #authScreen {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -35,32 +36,37 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         .auth-container {
             background-color: var(--white);
-            padding: 40px;
+            padding: 25px;
             border-radius: 8px;
             box-shadow: 0 4px 20px rgba(74, 55, 40, 0.08);
             width: 100%;
             max-width: 400px;
             border: 1px solid var(--beige-accent);
+            box-sizing: border-box;
         }
 
         .auth-container h2 {
             text-align: center;
             color: var(--primary-brown);
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+            font-size: 22px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
+            font-size: 14px;
         }
 
         .form-group input {
@@ -70,11 +76,12 @@
             border-radius: 4px;
             box-sizing: border-box;
             background-color: var(--bg-color);
+            font-size: 14px;
         }
 
         .error-message {
             color: var(--error-red);
-            font-size: 13px;
+            font-size: 12px;
             margin-top: 5px;
             display: none;
             border-top: 1px solid var(--error-red);
@@ -86,11 +93,12 @@
             background-color: var(--primary-brown);
             color: var(--white);
             border: none;
-            padding: 14px;
+            padding: 12px;
             border-radius: 4px;
             font-weight: bold;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
+            margin-top: 10px;
         }
 
         .guest-btn {
@@ -98,14 +106,15 @@
             background: none;
             border: 1px solid var(--secondary-brown);
             color: var(--secondary-brown);
-            padding: 12px;
+            padding: 11px;
             border-radius: 4px;
             margin-top: 10px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 14px;
         }
 
-        /* الهيدر الرئيسي للموقع */
+        /* الهيدر الرئيسي للموقع - متجاوب */
         .header-main {
             background-color: var(--white);
             border-bottom: 1px solid var(--beige-accent);
@@ -118,22 +127,23 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 15px 5%;
+            padding: 12px 15px;
+            gap: 10px;
         }
 
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
-        /* زر المنيو ثلاث شرطات */
         .menu-burger {
             cursor: pointer;
             display: flex;
             flex-direction: column;
             gap: 5px;
-            width: 25px;
+            width: 22px;
         }
 
         .menu-burger span {
@@ -145,45 +155,45 @@
         }
 
         .logo {
-            font-size: 26px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--primary-brown);
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
-        /* خانة البحث المعتادة الواسعة الوسطية */
+        /* خانة البحث تتكيف مع حجم الجوال تلقائياً */
         .search-wrapper {
             flex-grow: 1;
-            max-width: 500px;
-            margin: 0 40px;
+            max-width: 450px;
+            margin: 0;
         }
 
         .search-wrapper input {
             width: 100%;
-            padding: 12px 20px;
+            padding: 10px 15px;
             border: 1px solid var(--beige-accent);
             border-radius: 4px;
             background-color: var(--bg-color);
             box-sizing: border-box;
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        /* زر السلة في الهيدر */
         .cart-status {
             font-weight: 600;
             color: var(--primary-brown);
             background-color: var(--beige-light);
-            padding: 8px 15px;
+            padding: 8px 12px;
             border-radius: 4px;
             cursor: pointer;
             border: none;
-            font-size: 14px;
+            font-size: 12px;
+            flex-shrink: 0;
         }
 
-        /* القائمة الجانبية المنبثقة (Drawer Menu) */
+        /* القائمة الجانبية المنبثقة للجوال */
         .sidebar-menu {
             position: fixed;
-            top: 0; right: -300px; width: 300px; height: 100%;
+            top: 0; right: -280px; width: 280px; height: 100%;
             background-color: var(--white);
             box-shadow: -4px 0 20px rgba(0,0,0,0.05);
             z-index: 500;
@@ -202,26 +212,27 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            padding: 15px 20px;
             border-bottom: 1px solid var(--beige-light);
         }
 
         .menu-header h3 {
             color: var(--primary-brown);
             margin: 0;
+            font-size: 18px;
         }
 
         .close-menu-btn {
             background: none;
             border: none;
-            font-size: 22px;
+            font-size: 20px;
             color: var(--text-dark);
             cursor: pointer;
             font-weight: bold;
         }
 
         .menu-content {
-            padding: 10px 20px;
+            padding: 10px 15px;
             flex-grow: 1;
         }
 
@@ -229,10 +240,10 @@
             display: block;
             width: 100%;
             text-align: right;
-            padding: 14px 10px;
+            padding: 12px 10px;
             background: none;
             border: none;
-            font-size: 16px;
+            font-size: 15px;
             color: var(--text-dark);
             cursor: pointer;
             border-bottom: 1px solid var(--bg-color);
@@ -244,7 +255,7 @@
         }
 
         .menu-footer {
-            padding: 20px;
+            padding: 15px 20px;
             border-top: 1px solid var(--beige-light);
         }
 
@@ -256,79 +267,88 @@
             color: var(--error-red);
             font-weight: bold;
             cursor: pointer;
-            font-size: 15px;
-            padding: 10px;
+            font-size: 14px;
+            padding: 8px 10px;
         }
 
-        /* الجملة الترحيبية الجديدة لصالون رغد */
+        /* الجملة الترحيبية متناسقة على الشاشات الصغيرة */
         .hero-section {
             text-align: center;
-            padding: 50px 20px;
+            padding: 35px 15px;
             background-color: var(--white);
             border-bottom: 1px solid var(--beige-light);
         }
 
         .hero-section h1 {
-            font-size: 32px;
+            font-size: 26px;
             color: var(--primary-brown);
-            margin-bottom: 10px;
+            margin: 0 0 8px 0;
         }
 
         .hero-section p {
-            font-size: 18px;
+            font-size: 15px;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 500px;
             margin: 0 auto;
+            line-height: 1.5;
         }
 
         /* الهيكل الأساسي للخدمات */
         .container {
             max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
+            margin: 25px auto 80px auto; /* مسافة أمان سفلية عشان بار السلة المطبوع تحت */
+            padding: 0 15px;
+            box-sizing: border-box;
         }
 
         .section-title {
             color: var(--primary-brown);
             border-right: 4px solid var(--secondary-brown);
-            padding-right: 15px;
-            margin-bottom: 30px;
+            padding-right: 12px;
+            margin-bottom: 20px;
+            font-size: 18px;
         }
 
-        /* شبكة الخدمات: قطعتين قطعتين تحت بعض */
+        /* شبكة الخدمات الذكية: قطعة واحدة في الجوال، وقطعتين في الشاشات الكبيرة */
         .services-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
         }
 
         .service-card {
             background-color: var(--white);
             border: 1px solid var(--beige-accent);
-            border-radius: 4px;
-            padding: 25px;
+            border-radius: 6px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+            box-sizing: border-box;
         }
 
         .service-title {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--primary-brown);
-            margin: 0 0 10px 0;
+            margin: 0 0 8px 0;
         }
 
         .service-desc {
             color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            min-height: 60px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
         }
 
-        /* حقل النص المخصص لصبغات الشعر */
         .custom-input-group {
             margin-top: 10px;
             display: flex;
@@ -336,7 +356,7 @@
             gap: 5px;
         }
         .custom-input-group label {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--secondary-brown);
             font-weight: 600;
         }
@@ -344,8 +364,10 @@
             padding: 8px;
             border: 1px solid var(--beige-accent);
             border-radius: 4px;
-            font-size: 13px;
+            font-size: 12px;
             background-color: var(--bg-color);
+            box-sizing: border-box;
+            width: 100%;
         }
 
         .card-footer {
@@ -353,12 +375,12 @@
             justify-content: space-between;
             align-items: center;
             border-top: 1px solid var(--beige-light);
-            padding-top: 15px;
+            padding-top: 12px;
             margin-top: auto;
         }
 
         .price {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--primary-brown);
         }
@@ -367,10 +389,11 @@
             background-color: var(--secondary-brown);
             color: var(--white);
             border: none;
-            padding: 10px 20px;
+            padding: 8px 16px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 13px;
         }
 
         .select-btn.selected {
@@ -378,7 +401,7 @@
             color: var(--primary-brown);
         }
 
-        /* نافذة السلة المنسدلة لرؤية الخدمات المختارة */
+        /* نافذة السلة متجاوبة تماماً للجوال */
         .cart-dropdown-modal {
             display: none;
             position: fixed;
@@ -386,17 +409,20 @@
             background-color: rgba(0,0,0,0.5);
             justify-content: center; align-items: center;
             z-index: 700;
+            padding: 15px;
+            box-sizing: border-box;
         }
 
         .cart-dropdown-content {
             background-color: var(--white);
-            padding: 30px;
+            padding: 20px;
             border-radius: 6px;
             width: 100%;
-            max-width: 500px;
-            max-height: 80vh;
+            max-width: 450px;
+            max-height: 85vh;
             display: flex;
             flex-direction: column;
+            box-sizing: border-box;
         }
 
         .cart-dropdown-header {
@@ -404,17 +430,18 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid var(--beige-light);
-            padding-bottom: 15px;
+            padding-bottom: 12px;
         }
 
         .cart-dropdown-header h3 {
             margin: 0;
             color: var(--primary-brown);
+            font-size: 16px;
         }
 
         .cart-items-list {
             overflow-y: auto;
-            margin: 20px 0;
+            margin: 15px 0;
             flex-grow: 1;
         }
 
@@ -422,8 +449,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
+            padding: 10px 0;
             border-bottom: 1px solid var(--bg-color);
+            gap: 10px;
         }
 
         .cart-item-info {
@@ -434,12 +462,12 @@
         .cart-item-name {
             font-weight: 600;
             color: var(--text-dark);
+            font-size: 14px;
         }
 
         .cart-item-custom-text {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-muted);
-            font-style: italic;
         }
 
         .remove-item-btn {
@@ -447,17 +475,17 @@
             border: none;
             color: var(--error-red);
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
         }
 
-        /* بار السلة السفلي المحدث (الإجمالي وبجانبه الدفع) */
+        /* بار السلة السفلي مثبت ومتطابق مع الجوال */
         .cart-bar {
             position: fixed;
             bottom: 0; left: 0; width: 100%;
             background-color: var(--primary-brown);
             color: var(--white);
-            padding: 15px 5%;
+            padding: 12px 20px;
             box-sizing: border-box;
             display: none;
             justify-content: space-between;
@@ -468,20 +496,22 @@
         .cart-bar-left {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
+            font-size: 14px;
         }
 
         .cart-btn {
             background-color: var(--white);
             color: var(--primary-brown);
             border: none;
-            padding: 10px 25px;
+            padding: 8px 20px;
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
+            font-size: 14px;
         }
 
-        /* نافذة إتمام الحجز والدفع */
+        /* نافذة الحجز متجاوبة للحواسب والجوالات */
         .modal {
             display: none;
             position: fixed;
@@ -489,25 +519,32 @@
             background-color: rgba(0,0,0,0.5);
             justify-content: center; align-items: center;
             z-index: 800;
+            padding: 15px;
+            box-sizing: border-box;
         }
 
         .modal-content {
             background-color: var(--white);
-            padding: 30px;
+            padding: 20px;
             border-radius: 6px;
             width: 100%;
-            max-width: 450px;
+            max-width: 400px;
+            box-sizing: border-box;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-content h3 {
             color: var(--primary-brown);
             margin-top: 0;
+            font-size: 18px;
         }
 
         .modal-content label {
             display: block;
-            margin: 15px 0 5px 0;
+            margin: 12px 0 5px 0;
             font-weight: 600;
+            font-size: 13px;
         }
 
         .modal-content input, .modal-content select {
@@ -516,28 +553,30 @@
             border: 1px solid var(--beige-accent);
             border-radius: 4px;
             box-sizing: border-box;
+            font-size: 13px;
+            background-color: var(--bg-color);
         }
 
         .modal-actions {
             display: flex;
             gap: 10px;
-            margin-top: 25px;
+            margin-top: 20px;
         }
 
         .pay-btn {
-            flex: 1; background-color: var(--primary-brown); color: var(--white); border: none; padding: 12px; font-weight: bold; cursor: pointer; border-radius: 4px;
+            flex: 1; background-color: var(--primary-brown); color: var(--white); border: none; padding: 11px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px;
         }
 
         .cancel-btn {
-            flex: 1; background-color: var(--beige-light); color: var(--text-dark); border: none; padding: 12px; cursor: pointer; border-radius: 4px;
+            flex: 1; background-color: var(--beige-light); color: var(--text-dark); border: none; padding: 11px; cursor: pointer; border-radius: 4px; font-size: 14px;
         }
 
-        /* قسم الفيدباك (آراء العملاء) */
+        /* قسم الفيدباك والمراجعات الجوالة */
         .feedback-section {
             background-color: var(--white);
-            padding: 40px 20px;
+            padding: 30px 15px;
             border-top: 1px solid var(--beige-light);
-            margin-top: 60px;
+            margin-top: 40px;
         }
 
         .feedback-container {
@@ -547,50 +586,54 @@
 
         .feedback-form textarea {
             width: 100%;
-            height: 100px;
+            height: 90px;
             border: 1px solid var(--beige-accent);
             background-color: var(--bg-color);
-            padding: 15px;
+            padding: 12px;
             box-sizing: border-box;
             border-radius: 4px;
             resize: none;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            font-size: 13px;
         }
 
         .submit-feedback-btn {
             background-color: var(--primary-brown);
             color: var(--white);
             border: none;
-            padding: 10px 25px;
+            padding: 10px 20px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 13px;
         }
 
         .feedback-list {
-            margin-top: 30px;
+            margin-top: 25px;
         }
 
         .feedback-item {
             border-bottom: 1px solid var(--beige-light);
-            padding: 15px 0;
+            padding: 12px 0;
         }
 
         .feedback-user {
             font-weight: bold;
             color: var(--secondary-brown);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+            font-size: 13px;
         }
 
         .feedback-text {
             color: var(--text-dark);
-            font-size: 14px;
+            font-size: 13px;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
 
-    <!-- أولاً: شاشة تسجيل الدخول الإجبارية -->
+    <!-- شاشة تسجيل الدخول الإجبارية -->
     <div id="authScreen">
         <div class="auth-container">
             <h2>تسجيل الدخول | Quality</h2>
@@ -609,7 +652,7 @@
         </div>
     </div>
 
-    <!-- الهيدر الرئيسي الثابت وخانة البحث المعتادة -->
+    <!-- الهيدر الرئيسي المحدث للشاشات الصغيرة -->
     <div class="header-main">
         <div class="navbar">
             <div class="nav-right">
@@ -621,13 +664,13 @@
                 <div class="logo">QUALITY</div>
             </div>
             <div class="search-wrapper">
-                <input type="text" id="searchInput" placeholder="ابحثي عن الخدمات أو الكريمات المتاحة..." onkeyup="searchServices()">
+                <input type="text" id="searchInput" placeholder="ابحثي عن الخدمات..." onkeyup="searchServices()">
             </div>
             <button class="cart-status" id="navCartStatus" onclick="openCartModal()">السلة (0)</button>
         </div>
     </div>
 
-    <!-- المنيو الجانبي مع إضافة زر الإغلاق X -->
+    <!-- المنيو الجانبي -->
     <div class="sidebar-menu" id="sidebarMenu">
         <div class="menu-header">
             <h3>أقسام الصالون</h3>
@@ -645,19 +688,19 @@
         </div>
     </div>
 
-    <!-- الجملة الترحيبية الجديدة لصالون رغد (تظهر فقط في الصفحة الرئيسية) -->
+    <!-- الجملة الترحيبية المخصصة لصالون رغد -->
     <div class="hero-section" id="salonHero">
         <h1>Quality</h1>
         <p>صالون رغد يلبي احتياجاتك بكل حب</p>
     </div>
 
-    <!-- الهيكل الأساسي للخدمات -->
+    <!-- الهيكل الأساسي للخدمات المحدث للتجاوب المباشر -->
     <div class="container">
         <h2 class="section-title" id="currentCategoryTitle">كل الخدمات والمنتجات</h2>
         
         <div class="services-grid" id="servicesGrid">
             
-            <!-- خدمات الميكب المحدثة -->
+            <!-- خدمات الميكب -->
             <div class="service-card" data-category="makeup">
                 <div>
                     <div class="service-title">ميكب سهرة</div>
@@ -702,7 +745,7 @@
                 </div>
             </div>
 
-            <!-- خدمات الشعر المحدثة -->
+            <!-- خدمات الشعر -->
             <div class="service-card" data-category="hair">
                 <div>
                     <div class="service-title">صبغة حسب اختيارك</div>
@@ -752,7 +795,7 @@
                 </div>
             </div>
 
-            <!-- قسم الكريمات والمنتجات مع توضيح آلية الشراء والاستخدام -->
+            <!-- قسم الكريمات والبيع المباشر -->
             <div class="service-card" data-category="creams">
                 <div>
                     <div class="service-title">مساج بكريم زبدة الشيا العضوية</div>
@@ -778,7 +821,7 @@
         </div>
     </div>
 
-    <!-- نافذة استعراض محتويات السلة المخصصة للمستخدمة -->
+    <!-- نافذة استعراض محتويات السلة المنبثقة -->
     <div class="cart-dropdown-modal" id="cartDropdownModal">
         <div class="cart-dropdown-content">
             <div class="cart-dropdown-header">
@@ -786,34 +829,34 @@
                 <button class="close-menu-btn" onclick="closeCartModal()">X</button>
             </div>
             <div class="cart-items-list" id="cartItemsList">
-                <!-- يتم إدراج العناصر هنا برمجياً -->
+                <!-- تعبئة تلقائية -->
             </div>
             <div style="border-top: 1px solid var(--beige-light); padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <strong>المجموع: </strong>
-                    <span id="popupCartTotal" style="font-weight: bold; color: var(--primary-brown);">0 ريال</span>
+                    <strong style="font-size: 14px;">المجموع: </strong>
+                    <span id="popupCartTotal" style="font-weight: bold; color: var(--primary-brown); font-size: 15px;">0 ريال</span>
                 </div>
-                <button class="pay-btn" style="max-width: 150px;" onclick="proceedToCheckoutFromPopup()">الانتقال للدفع</button>
+                <button class="pay-btn" style="max-width: 130px; padding: 8px 0;" onclick="proceedToCheckoutFromPopup()">الانتقال للدفع</button>
             </div>
         </div>
     </div>
 
-    <!-- بار السلة السفلي المحدث تلقائياً (الإجمالي وجنبه الدفع) -->
+    <!-- بار السلة السفلي التلقائي للجوال (الإجمالي وجنبه الدفع) -->
     <div class="cart-bar" id="cartBar">
         <div class="cart-bar-left">
             <span>الإجمالي:</span>
-            <span id="totalPriceDisplay" style="font-size: 20px; font-weight: bold;">0 ريال</span>
+            <span id="totalPriceDisplay" style="font-size: 18px; font-weight: bold;">0 ريال</span>
         </div>
         <button class="cart-btn" onclick="checkoutCart()">الدفع</button>
     </div>
 
-    <!-- نافذة الحجز واختيار التاريخ -->
+    <!-- نافذة الحجز واختيار التاريخ والدفع -->
     <div class="modal" id="bookingModal">
         <div class="modal-content">
             <h3>تأكيد الحجز المسبق</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">يرجى تحديد تفاصيل الحضور وتأكيد الفاتورة:</p>
+            <p style="color: var(--text-muted); font-size: 13px;">يرجى تحديد تفاصيل الحضور وتأكيد الفاتورة:</p>
             
-            <div style="margin: 15px 0; background-color: var(--beige-light); padding: 10px; border-radius: 4px;">
+            <div style="margin: 12px 0; background-color: var(--beige-light); padding: 10px; border-radius: 4px; font-size: 14px;">
                 <strong>المبلغ الكلي المستحق الدفع: </strong>
                 <span id="modalTotalAmount" style="color: var(--primary-brown); font-weight: bold;">0 ريال</span>
             </div>
@@ -844,10 +887,10 @@
         </div>
     </div>
 
-    <!-- قسم الفيدباك بلهجة سعودية عامية واقعية -->
+    <!-- قسم الفيدباك بلهجة سعودية عامية -->
     <div class="feedback-section">
         <div class="feedback-container">
-            <h3 style="color: var(--primary-brown); margin-top: 0;">آراء البنات مراجعات حية</h3>
+            <h3 style="color: var(--primary-brown); margin-top: 0; font-size: 16px;">آراء البنات مراجعات حية</h3>
             <div class="feedback-form">
                 <textarea id="feedbackInput" placeholder="اكتبي تجربتك الصادقة مع الصالون هنا وشاركينا رايك..."></textarea>
                 <button class="submit-feedback-btn" onclick="addFeedback()">إرسال التقييم</button>
@@ -870,17 +913,14 @@
     </div>
 
     <script>
-        // إعدادات الحالة والمستخدم الحالي
         let isLoggedIn = false;
         let isGuest = false;
         let selectedServices = [];
         let totalCartPrice = 0;
 
-        // 1. نظام التحقق من تسجيل الدخول
         function validateAuth() {
             const username = document.getElementById('usernameInput').value;
             const password = document.getElementById('passwordInput').value;
-            
             let hasError = false;
 
             if (username.trim() === "") {
@@ -919,7 +959,6 @@
             if(document.getElementById('sidebarMenu').classList.contains('open')){
                 toggleMenu();
             }
-            // تصفير السلة
             selectedServices = [];
             document.querySelectorAll('.select-btn').forEach(btn => {
                 btn.classList.remove('selected');
@@ -928,12 +967,10 @@
             updateCartUI();
         }
 
-        // 2. تفعيل المنيو الجانبي
         function toggleMenu() {
             document.getElementById('sidebarMenu').classList.toggle('open');
         }
 
-        // 3. فلترة الأقسام من المنيو الجانبي والتحكم في إظهار الهيرو بالصفحة الرئيسية فقط
         function filterCategory(category) {
             const titles = {
                 all: "كل الخدمات والمنتجات",
@@ -945,7 +982,6 @@
             
             document.getElementById('currentCategoryTitle').innerText = titles[category];
 
-            // إخفاء العبارة الترحيبية إذا لم نكن في القسم الكل (الصفحة الرئيسية)
             const hero = document.getElementById('salonHero');
             if (category === 'all') {
                 hero.style.display = 'block';
@@ -963,7 +999,6 @@
             toggleMenu(); 
         }
 
-        // 4. خانة البحث المعتادة الواسعة للسهولة الاستخدام
         function searchServices() {
             let query = document.getElementById('searchInput').value.toLowerCase();
             document.querySelectorAll('.service-card').forEach(card => {
@@ -977,15 +1012,12 @@
             });
         }
 
-        // 5. نظام تحديث السعر تلقائياً عند الاختيار أو الإلغاء
         function toggleSelectService(button, serviceName, price) {
             if (button.classList.contains('selected')) {
-                // إلغاء الاختيار
                 button.classList.remove('selected');
                 button.innerText = "اختيار الخدمة";
                 selectedServices = selectedServices.filter(item => item.name !== serviceName);
             } else {
-                // إضافة الخدمة
                 button.classList.add('selected');
                 button.innerText = "تمت الإضافة";
                 let customText = "";
@@ -997,7 +1029,6 @@
             updateCartUI();
         }
 
-        // تحديث النص المكتوب يدوياً للصبغة داخل كائن السلة
         function updateCustomText(serviceName, val) {
             let item = selectedServices.find(i => i.name === serviceName);
             if(item) {
@@ -1010,7 +1041,6 @@
             document.getElementById('navCartStatus').innerText = "السلة (" + selectedServices.length + ")";
             document.getElementById('totalPriceDisplay').innerText = totalCartPrice + " ريال";
 
-            // إظهار بار السلة السفلي فقط في حال تم اختيار خدمات
             if (selectedServices.length > 0) {
                 document.getElementById('cartBar').style.display = 'flex';
             } else {
@@ -1020,13 +1050,12 @@
             buildCartRows();
         }
 
-        // بناء وعرض عناصر السلة داخل النافذة المنبثقة
         function buildCartRows() {
             const listContainer = document.getElementById('cartItemsList');
             listContainer.innerHTML = "";
             
             if(selectedServices.length === 0) {
-                listContainer.innerHTML = "<p style='color:var(--text-muted); text-align:center;'>السلة فارغة حالياً</p>";
+                listContainer.innerHTML = "<p style='color:var(--text-muted); text-align:center; font-size:13px;'>السلة فارغة حالياً</p>";
                 document.getElementById('popupCartTotal').innerText = "0 ريال";
                 return;
             }
@@ -1045,8 +1074,8 @@
                         <span class="cart-item-name">${item.name}</span>
                         ${detailsHtml}
                     </div>
-                    <div style="display:flex; align-items:center; gap:15px;">
-                        <span style="font-weight:bold; color:var(--primary-brown);">${item.price} ريال</span>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-weight:bold; color:var(--primary-brown); font-size:13px;">${item.price} ريال</span>
                         <button class="remove-item-btn" onclick="removeSpecificItem('${item.name}')">حذف</button>
                     </div>
                 `;
@@ -1057,7 +1086,6 @@
         }
 
         function removeSpecificItem(serviceName) {
-            // إيجاد الزر المقابل وإلغاء تحديد الكارد
             document.querySelectorAll('.service-card').forEach(card => {
                 let title = card.querySelector('.service-title').innerText;
                 if(title === serviceName) {
@@ -1073,7 +1101,6 @@
             updateCartUI();
         }
 
-        // التحكم في فتح وإغلاق مودال السلة التفصيلي
         function openCartModal() {
             document.getElementById('cartDropdownModal').style.display = 'flex';
         }
@@ -1087,7 +1114,6 @@
             checkoutCart();
         }
 
-        // 6. التحقق عند الدفع
         function checkoutCart() {
             if (isGuest && !isLoggedIn) {
                 alert("يتطلب إتمام عملية الحجز والدفع تسجيل الدخول أولاً. سيتم توجيهكِ لصفحة التحقق الآن.");
@@ -1115,7 +1141,6 @@
             alert("تم تأكيد الدفع الإلكتروني بنجاح.\nالرقم المرجعي للحجز: Q-" + (Math.floor(Math.random() * 90000) + 10000) + "\nالتاريخ المحدد: " + date + "\nالوقت: " + time + "\nتم إدراج الجدول الفني بنجاح.");
             closeModal();
             
-            // إعادة تصفير السلة بعد إتمام الدفع بنجاح
             selectedServices = [];
             document.querySelectorAll('.select-btn').forEach(btn => {
                 btn.classList.remove('selected');
@@ -1125,7 +1150,6 @@
             updateCartUI();
         }
 
-        // 7. نظام إدراج وتحديث الفيدباك الفوري في الصفحة
         function addFeedback() {
             const text = document.getElementById('feedbackInput').value;
             if (text.trim() === "") {
